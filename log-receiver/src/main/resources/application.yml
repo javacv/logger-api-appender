@@ -1,0 +1,9 @@
+server:
+  port: 9090
+spring:
+  main:
+    banner-mode: "off"
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.springframework.http: DEBUG

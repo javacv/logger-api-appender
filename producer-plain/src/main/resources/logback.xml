@@ -1,0 +1,34 @@
+<configuration scan="true">
+  <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener"/>
+  <shutdownHook class="ch.qos.logback.core.hook.DelayingShutdownHook">
+    <delay>1000</delay>
+  </shutdownHook>
+
+  <property name="APP_NAME" value="plain-java-producer"/>
+  <property name="ENV" value="dev"/>
+  <property name="LOG_ENDPOINT" value="http://localhost:9090/api/logs/bulk"/>
+
+  <appender name="REST" class="com.acme.logrest.RestHttpLogAppender">
+    <endpointUrl>${LOG_ENDPOINT}</endpointUrl>
+    <appName>${APP_NAME}</appName>
+    <environment>${ENV}</environment>
+    <batchSize>1</batchSize>
+    <flushIntervalMs>200</flushIntervalMs>
+    <queueCapacity>20000</queueCapacity>
+    <maxRetries>5</maxRetries>
+    <baseBackoffMs>200</baseBackoffMs>
+    <eagerFlush>true</eagerFlush>
+    <wireLog>true</wireLog>
+  </appender>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="REST"/>
+  </root>
+</configuration>
